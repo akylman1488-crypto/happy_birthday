@@ -101,144 +101,18 @@
             line-height: 1.2;
         }
 
-        /* =========================================
-           СЕТКА: БОКОВЫЕ ФОТО (3 ШТ НА СТРАНИЦУ) + ЦЕНТР
-           ========================================= */
+        /* ОСНОВНОЙ КОНТЕЙНЕР */
         .main-stage {
             position: relative;
             z-index: 2;
             max-width: 1260px;
             margin: 0 auto;
-            padding: 115px 18px 80px;
+            padding: 115px 18px 160px;
             display: flex;
             align-items: flex-start;
             justify-content: center;
-            gap: 28px;
         }
 
-        .side-photos {
-            width: 225px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 36px;
-            padding-top: 45px;
-            transition: opacity 0.4s ease, transform 0.4s ease;
-        }
-
-        .side-photos:empty {
-            display: none;
-        }
-
-        .side-photos.switching {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-
-        .polaroid-card {
-            background: #fffdf9;
-            padding: 10px 10px 26px 10px;
-            border-radius: 6px;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
-            cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-        }
-
-        .side-left .polaroid-card:nth-child(1) { transform: rotate(-4deg); }
-        .side-left .polaroid-card:nth-child(2) { transform: rotate(3.5deg); }
-
-        .side-right .polaroid-card:nth-child(1) { transform: rotate(4deg); margin-top: 50px; }
-        .side-right .polaroid-card:nth-child(2) { transform: rotate(-3.5deg); }
-
-        .polaroid-card:hover {
-            transform: scale(1.07) rotate(0deg) !important;
-            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.45);
-            z-index: 10;
-        }
-
-        .polaroid-card img {
-            width: 100%;
-            height: 195px;
-            object-fit: cover;
-            border-radius: 3px;
-            display: block;
-            background: #2a143d;
-        }
-
-        .polaroid-caption {
-            margin-top: 9px;
-            text-align: center;
-            font-family: Georgia, serif;
-            font-style: italic;
-            font-size: 0.85rem;
-            color: #3b1c4a;
-            font-weight: 600;
-        }
-
-        @media (max-width: 1060px) {
-            .main-stage {
-                flex-direction: column;
-                align-items: center;
-            }
-            .side-photos {
-                width: 100%;
-                max-width: 700px;
-                flex-direction: row;
-                justify-content: center;
-                gap: 14px;
-                padding-top: 0;
-            }
-            .side-right .polaroid-card:nth-child(1) {
-                margin-top: 0;
-            }
-            .polaroid-card {
-                flex: 1;
-                max-width: 210px;
-                padding: 8px 8px 20px 8px;
-            }
-            .polaroid-card img {
-                height: 145px;
-            }
-        }
-
-        /* УВЕЛИЧЕННЫЙ ПРОСМОТР ФОТО */
-        #photo-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 3, 18, 0.88);
-            backdrop-filter: blur(8px);
-            z-index: 9000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-        #photo-modal.open { display: flex; }
-        .modal-polaroid {
-            background: #fffdf9;
-            padding: 14px 14px 32px;
-            border-radius: 10px;
-            max-width: 440px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.7);
-        }
-        .modal-polaroid img {
-            width: 100%;
-            max-height: 70vh;
-            object-fit: contain;
-            border-radius: 4px;
-        }
-        .modal-polaroid p {
-            margin-top: 12px;
-            font-family: Georgia, serif;
-            font-style: italic;
-            font-size: 1.1rem;
-            color: #3b1c4a;
-        }
-
-        /* ОСНОВНОЙ КОНТЕЙНЕР */
         #app-wrapper {
             max-width: 700px;
             width: 100%;
@@ -247,14 +121,14 @@
 
         .top-bar {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
             gap: 10px;
             margin-bottom: 26px;
             flex-wrap: wrap;
         }
 
-        .music-btn, .nav-small-btn {
+        .nav-small-btn {
             background: var(--glass);
             border: 1px solid var(--glass-border);
             color: #fff;
@@ -603,25 +477,119 @@
             25% { transform: rotate(-22deg); }
             50% { transform: rotate(12deg); }
         }
+
+        /* =========================================
+           БОЛЬШОЙ ВРАЩАЮЩИЙСЯ ДИСК СЛЕВА СНИЗУ
+           ========================================= */
+        .vinyl-widget {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            z-index: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .vinyl-disc-wrap {
+            position: relative;
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .vinyl-disc {
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(
+                circle at center,
+                #16161d 0px,
+                #16161d 3px,
+                #262633 4px,
+                #111116 6px
+            );
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: box-shadow 0.25s ease;
+            animation: spinDisc 7s linear infinite;
+            animation-play-state: paused;
+            user-select: none;
+        }
+
+        .vinyl-disc.playing {
+            animation-play-state: running;
+            border-color: var(--gold);
+            box-shadow: 0 0 28px rgba(255, 107, 157, 0.75), 0 12px 30px rgba(0, 0, 0, 0.65);
+        }
+
+        .vinyl-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            pointer-events: none;
+        }
+
+        .vinyl-hole {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #120822;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+        }
+
+        #yt-overlay-box {
+            position: absolute;
+            inset: -20px;
+            opacity: 0.015;
+            z-index: 5;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        #yt-overlay-box.hidden-yt {
+            display: none;
+        }
+
+        .vinyl-badge {
+            background: rgba(28, 12, 46, 0.94);
+            border: 1px solid rgba(255, 209, 102, 0.55);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
 
     <div id="ambient-particles"></div>
 
+    <!-- ВХОДНОЕ ШОУ САЛЮТОВ (ЗАПУСКАЕТСЯ ПРИ КАЖДОМ ВХОДЕ И ОБНОВЛЕНИИ) -->
     <div id="intro-overlay">
         <canvas id="fireworks-canvas"></canvas>
         <div class="intro-text-wrap">
             <div class="intro-sub">✨ Особенный день ✨</div>
             <div class="intro-title">Happy Birthday,<br>Raiana! 💖</div>
-        </div>
-    </div>
-
-    <!-- УВЕЛИЧЕННЫЙ ПРОСМОТР ФОТО -->
-    <div id="photo-modal" onclick="closePhotoModal()">
-        <div class="modal-polaroid" onclick="event.stopPropagation()">
-            <img id="modal-img" src="" alt="Фото">
-            <p id="modal-cap"></p>
         </div>
     </div>
 
@@ -636,15 +604,25 @@
         </div>
     </div>
 
-    <div class="main-stage">
-        <!-- ЛЕВАЯ КОЛОНКА ФОТО -->
-        <div class="side-photos side-left" id="left-photos"></div>
+    <!-- БОЛЬШОЙ ВРАЩАЮЩИЙСЯ ДИСК СЛЕВА СНИЗУ -->
+    <div class="vinyl-widget">
+        <div class="vinyl-disc-wrap" onclick="toggleVinylSong()">
+            <div class="vinyl-disc" id="vinyl-disc" title="Нажми, чтобы включить трек!">
+                <img class="vinyl-cover" id="vinyl-cover-img" src="" alt="Обложка">
+                <div class="vinyl-hole"></div>
+            </div>
+            <div id="yt-overlay-box">
+                <div id="yt-player"></div>
+            </div>
+        </div>
+        <div class="vinyl-badge" id="vinyl-status" onclick="toggleVinylSong()">▶️ Нажми на диск</div>
+    </div>
 
+    <audio id="local-audio" src="song.mp3" loop preload="auto"></audio>
+
+    <div class="main-stage">
         <div id="app-wrapper">
             <div class="top-bar">
-                <button class="music-btn" onclick="toggleMusic()">
-                    <span id="music-icon">🎵</span> <span id="music-label">Включить мелодию</span>
-                </button>
                 <div class="date-pill" id="page-indicator">Страница 1 из 2 ✨</div>
             </div>
 
@@ -773,7 +751,6 @@
                         <div class="mood-tags">
                             <div class="mood-tag selected" onclick="toggleTag(this)">Очень мило 🥺</div>
                             <div class="mood-tag" onclick="toggleTag(this)">Улыбнулась до ушей 😊</div>
-                            <div class="mood-tag" onclick="toggleTag(this)">Салют топ! 🎆</div>
                             <div class="mood-tag" onclick="toggleTag(this)">Мишка супер 🧸</div>
                         </div>
 
@@ -788,14 +765,11 @@
                         <div style="font-size: 1.6rem; margin-bottom: 6px;" id="res-hearts">💖💖💖💖💖</div>
                         <div style="font-weight: 700; color: var(--gold); margin-bottom: 8px;" id="res-tags"></div>
                         <p style="font-size: 0.95rem; color: #fff; line-height: 1.55; margin-bottom: 14px;" id="res-comment"></p>
-                        <div style="font-size: 0.78rem; color: var(--rose);">Отзыв сохранён и отправлен автору! ✨</div>
+                        <div style="font-size: 0.78rem; color: var(--rose);">Отзыв сохранён ✨</div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- ПРАВАЯ КОЛОНКА ФОТО -->
-        <div class="side-photos side-right" id="right-photos"></div>
     </div>
 
     <script>
@@ -803,87 +777,113 @@
         var STORAGE_KEY = "raiana_birthday_device_state_v1";
 
         // ========================================================
-        // НАСТРОЙКА ФОТОГРАФИЙ (3 ФОТО НА 1-Й СТРАНИЦЕ И 3 НА 2-Й)
-        // Замени "photo1.jpg"..."photo6.jpg" на свои ссылки или имена файлов
+        // НАСТРОЙКА ДИСКА И ПЕСНИ (YouTube ID: jadccEyVvKM)
         // ========================================================
-        var page1Photos = [
-            { src: "photo1.jpg", caption: "Самая яркая ✨" },
-            { src: "photo2.jpg", caption: "Лучшие моменты 🌸" },
-            { src: "photo3.jpg", caption: "Улыбка на миллион 💖" }
-        ];
+        var YOUTUBE_VIDEO_ID = "jadccEyVvKM";
+        var DISC_COVER_URL = "https://i.ytimg.com/vi/jadccEyVvKM/hqdefault.jpg";
 
-        var page2Photos = [
-            { src: "photo4.jpg", caption: "Невероятная 🦋" },
-            { src: "photo5.jpg", caption: "Сияй всегда ✨" },
-            { src: "photo6.jpg", caption: "С Днём Рождения! 🎉" }
-        ];
+        document.getElementById('vinyl-cover-img').src = DISC_COVER_URL;
 
-        function createPolaroidElement(item) {
-            var card = document.createElement('div');
-            card.className = 'polaroid-card';
-            card.setAttribute('data-src', item.src);
-            card.setAttribute('data-cap', item.caption);
-            card.onclick = function() {
-                openPhotoModal(this.getAttribute('data-src'), this.getAttribute('data-cap'));
-            };
+        var ytPlayer = null;
+        var ytReady = false;
+        var isVinylPlaying = false;
+        var useLocalAudio = false;
+        var localAudio = document.getElementById('local-audio');
 
-            var img = document.createElement('img');
-            img.src = item.src;
-            img.alt = item.caption;
-            img.onerror = function() {
-                this.onerror = null;
-                this.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='%232a143d'/><text x='50%' y='50%' fill='%23ff9ebb' font-family='sans-serif' font-size='18' text-anchor='middle' dy='.3em'>" + this.alt + "</text></svg>";
-            };
+        localAudio.addEventListener('canplaythrough', function() {
+            useLocalAudio = true;
+            document.getElementById('yt-overlay-box').classList.add('hidden-yt');
+        });
 
-            var cap = document.createElement('div');
-            cap.className = 'polaroid-caption';
-            cap.textContent = item.caption;
+        localAudio.addEventListener('error', function() {
+            useLocalAudio = false;
+        });
 
-            card.appendChild(img);
-            card.appendChild(cap);
-            return card;
-        }
+        (function loadYouTubeAPI() {
+            var tag = document.createElement('script');
+            tag.src = "https://www.youtube.com/iframe_api";
+            var firstScriptTag = document.getElementsByTagName('script')[0];
+            firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        })();
 
-        function renderSidePhotos(pageNum) {
-            var leftBox = document.getElementById('left-photos');
-            var rightBox = document.getElementById('right-photos');
-            var list = (pageNum === 2) ? page2Photos : page1Photos;
-
-            leftBox.classList.add('switching');
-            rightBox.classList.add('switching');
-
-            setTimeout(function() {
-                leftBox.innerHTML = "";
-                rightBox.innerHTML = "";
-
-                if (pageNum === 1) {
-                    leftBox.appendChild(createPolaroidElement(list[0]));
-                    leftBox.appendChild(createPolaroidElement(list[1]));
-                    rightBox.appendChild(createPolaroidElement(list[2]));
-                } else {
-                    leftBox.appendChild(createPolaroidElement(list[0]));
-                    rightBox.appendChild(createPolaroidElement(list[1]));
-                    rightBox.appendChild(createPolaroidElement(list[2]));
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('yt-player', {
+                height: '180',
+                width: '180',
+                videoId: YOUTUBE_VIDEO_ID,
+                playerVars: {
+                    'playsinline': 1,
+                    'controls': 0,
+                    'rel': 0,
+                    'loop': 1,
+                    'playlist': YOUTUBE_VIDEO_ID
+                },
+                events: {
+                    'onReady': function() {
+                        ytReady = true;
+                    },
+                    'onStateChange': function(event) {
+                        var disc = document.getElementById('vinyl-disc');
+                        var badge = document.getElementById('vinyl-status');
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            isVinylPlaying = true;
+                            disc.classList.add('playing');
+                            badge.textContent = "⏸️ Пауза";
+                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                            isVinylPlaying = false;
+                            disc.classList.remove('playing');
+                            badge.textContent = "▶️ Нажми на диск";
+                        }
+                    },
+                    'onError': function() {
+                        document.getElementById('vinyl-status').textContent = "🔗 Открыть трек";
+                        window.open("https://youtu.be/" + YOUTUBE_VIDEO_ID, "_blank");
+                    }
                 }
-
-                leftBox.classList.remove('switching');
-                rightBox.classList.remove('switching');
-            }, 220);
+            });
         }
 
-        function openPhotoModal(src, caption) {
-            document.getElementById('modal-img').src = src;
-            document.getElementById('modal-cap').textContent = caption;
-            document.getElementById('photo-modal').classList.add('open');
-        }
+        function toggleVinylSong() {
+            var disc = document.getElementById('vinyl-disc');
+            var badge = document.getElementById('vinyl-status');
 
-        function closePhotoModal() {
-            document.getElementById('photo-modal').classList.remove('open');
+            if (useLocalAudio) {
+                if (isVinylPlaying) {
+                    localAudio.pause();
+                    isVinylPlaying = false;
+                    disc.classList.remove('playing');
+                    badge.textContent = "▶️ Нажми на диск";
+                } else {
+                    localAudio.play();
+                    isVinylPlaying = true;
+                    disc.classList.add('playing');
+                    badge.textContent = "⏸️ Пауза";
+                }
+                return;
+            }
+
+            if (ytReady && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+                if (isVinylPlaying) {
+                    ytPlayer.pauseVideo();
+                    isVinylPlaying = false;
+                    disc.classList.remove('playing');
+                    badge.textContent = "▶️ Нажми на диск";
+                } else {
+                    ytPlayer.unMute();
+                    ytPlayer.setVolume(100);
+                    ytPlayer.playVideo();
+                    isVinylPlaying = true;
+                    disc.classList.add('playing');
+                    badge.textContent = "⏸️ Пауза";
+                }
+            } else {
+                window.open("https://youtu.be/" + YOUTUBE_VIDEO_ID, "_blank");
+            }
         }
 
         // Локальное состояние конкретного устройства (iPad / телефон)
         var appState = {
-            introSeen: false,
+            hasVisited: false,
             page: 1,
             envelopeOpen: false,
             candlesBlown: false,
@@ -946,7 +946,6 @@
             "Удача будет твоим главным спутником во всех начинаниях 🦋"
         ];
 
-        // Восстановление сохранённых данных при повторном входе с того же устройства
         function applySavedState() {
             if (appState.envelopeOpen) {
                 document.getElementById('letter-body').classList.remove('hidden');
@@ -996,19 +995,89 @@
                 document.getElementById('page-1').classList.add('hidden');
                 document.getElementById('page-2').classList.remove('hidden');
                 document.getElementById('page-indicator').textContent = 'Страница 2 из 2 • Сюрпризы ✨';
-                renderSidePhotos(2);
-            } else {
-                renderSidePhotos(1);
             }
 
-            if (appState.introSeen) {
+            if (appState.hasVisited) {
                 bearSay("С возвращением, Раяна!✨");
             }
+        }
+
+        // Функция запуска салютов при каждом входе и обновлении страницы
+        function playIntroFireworks() {
+            var overlay = document.getElementById('intro-overlay');
+            var canvas = document.getElementById('fireworks-canvas');
+            if (!overlay || !canvas || !canvas.getContext) return;
+
+            overlay.classList.add('active');
+            var ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            var particles = [];
+            var colors = ['#ff6b9d', '#ffd166', '#ff9ebb', '#cdb4db', '#72efdd', '#ffffff'];
+
+            function spawnFirework(x, y) {
+                var color = colors[Math.floor(Math.random() * colors.length)];
+                for (var i = 0; i < 50; i++) {
+                    var angle = (Math.PI * 2 * i) / 50;
+                    var speed = 2 + Math.random() * 5;
+                    particles.push({
+                        x: x, y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        color: color,
+                        size: 2.5
+                    });
+                }
+            }
+
+            var fwInterval = setInterval(function() {
+                spawnFirework(canvas.width * (0.2 + Math.random() * 0.6), canvas.height * (0.2 + Math.random() * 0.4));
+            }, 500);
+
+            spawnFirework(canvas.width * 0.3, canvas.height * 0.35);
+            spawnFirework(canvas.width * 0.7, canvas.height * 0.35);
+
+            var running = true;
+            function animate() {
+                if (!running) return;
+                ctx.fillStyle = 'rgba(10, 4, 20, 0.25)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                for (var i = particles.length - 1; i >= 0; i--) {
+                    var p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.06;
+                    p.alpha -= 0.018;
+                    if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            setTimeout(function() {
+                clearInterval(fwInterval);
+                overlay.classList.add('fade-out');
+                setTimeout(function() {
+                    running = false;
+                    overlay.classList.remove('active');
+                }, 1350);
+            }, 3800);
         }
 
         (function() {
             loadState();
             applySavedState();
+
+            appState.hasVisited = true;
+            saveState();
 
             var container = document.getElementById('ambient-particles');
             var symbols = ['💖', '✨', '🌸', '💫', '🤍', '🦋'];
@@ -1023,78 +1092,7 @@
                 container.appendChild(el);
             }
 
-            // Салют показывается только при самом первом входе на этом устройстве
-            if (!appState.introSeen) {
-                appState.introSeen = true;
-                saveState();
-
-                var overlay = document.getElementById('intro-overlay');
-                var canvas = document.getElementById('fireworks-canvas');
-                if (overlay && canvas && canvas.getContext) {
-                    overlay.classList.add('active');
-                    var ctx = canvas.getContext('2d');
-                    canvas.width = window.innerWidth;
-                    canvas.height = window.innerHeight;
-
-                    var particles = [];
-                    var colors = ['#ff6b9d', '#ffd166', '#ff9ebb', '#cdb4db', '#72efdd', '#ffffff'];
-
-                    function spawnFirework(x, y) {
-                        var color = colors[Math.floor(Math.random() * colors.length)];
-                        for (var i = 0; i < 50; i++) {
-                            var angle = (Math.PI * 2 * i) / 50;
-                            var speed = 2 + Math.random() * 5;
-                            particles.push({
-                                x: x, y: y,
-                                vx: Math.cos(angle) * speed,
-                                vy: Math.sin(angle) * speed,
-                                alpha: 1,
-                                color: color,
-                                size: 2.5
-                            });
-                        }
-                    }
-
-                    var fwInterval = setInterval(function() {
-                        spawnFirework(canvas.width * (0.2 + Math.random() * 0.6), canvas.height * (0.2 + Math.random() * 0.4));
-                    }, 500);
-
-                    spawnFirework(canvas.width * 0.3, canvas.height * 0.35);
-                    spawnFirework(canvas.width * 0.7, canvas.height * 0.35);
-
-                    var running = true;
-                    function animate() {
-                        if (!running) return;
-                        ctx.fillStyle = 'rgba(10, 4, 20, 0.25)';
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-                        for (var i = particles.length - 1; i >= 0; i--) {
-                            var p = particles[i];
-                            p.x += p.vx;
-                            p.y += p.vy;
-                            p.vy += 0.06;
-                            p.alpha -= 0.018;
-                            if (p.alpha <= 0) { particles.splice(i, 1); continue; }
-                            ctx.globalAlpha = p.alpha;
-                            ctx.fillStyle = p.color;
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
-                        ctx.globalAlpha = 1;
-                        requestAnimationFrame(animate);
-                    }
-                    animate();
-
-                    setTimeout(function() {
-                        clearInterval(fwInterval);
-                        overlay.classList.add('fade-out');
-                        setTimeout(function() {
-                            running = false;
-                            overlay.classList.remove('active');
-                        }, 1350);
-                    }, 3800);
-                }
-            }
+            playIntroFireworks();
         })();
 
         function goToPage(pageNum) {
@@ -1103,8 +1101,6 @@
             var indicator = document.getElementById('page-indicator');
             appState.page = pageNum;
             saveState();
-
-            renderSidePhotos(pageNum);
 
             if (pageNum === 2) {
                 p1.classList.add('hidden');
@@ -1248,49 +1244,6 @@
         }
         function bearSay(text) {
             document.getElementById('bear-speech').textContent = text;
-        }
-
-        var audioCtx = null;
-        var isPlayingMusic = false;
-        var musicTimer = null;
-        function toggleMusic() {
-            var btnLabel = document.getElementById('music-label');
-            var btnIcon = document.getElementById('music-icon');
-            if (isPlayingMusic) {
-                isPlayingMusic = false;
-                clearInterval(musicTimer);
-                btnLabel.textContent = 'Включить мелодию';
-                btnIcon.textContent = '🎵';
-                return;
-            }
-            var AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return;
-            if (!audioCtx) audioCtx = new AudioContextClass();
-            isPlayingMusic = true;
-            btnLabel.textContent = 'Пауза';
-            btnIcon.textContent = '🎶';
-
-            var melody = [261.63, 261.63, 293.66, 261.63, 349.23, 329.63, 261.63, 261.63, 293.66, 261.63, 392.00, 349.23];
-            var idx = 0;
-            function playNote(freq) {
-                if (!isPlayingMusic) return;
-                var osc = audioCtx.createOscillator();
-                var gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.6);
-            }
-            playNote(melody[0]);
-            idx = 1;
-            musicTimer = setInterval(function() {
-                playNote(melody[idx]);
-                idx = (idx + 1) % melody.length;
-            }, 520);
         }
     </script>
 </body>
